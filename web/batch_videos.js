@@ -195,6 +195,8 @@ function showClips(node, message) {
       video.src = clipUrl(clip, t);
 
       video.addEventListener("loadedmetadata", () => {
+        // A clip from an earlier run can finish loading after a later run cleared the grid.
+        if (node.__h3AllClips?.root.style.display === "none") return;
         setStockPreviewHidden(node, true);
         resizeNode(node);
       });
